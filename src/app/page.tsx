@@ -1,64 +1,74 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-white dark:bg-black text-zinc-900 dark:text-zinc-50">
+      <main className="max-w-4xl mx-auto px-6 py-20">
+        <header className="mb-20">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl mb-6">
+            Ricefish.com
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl">
+            アプリ開発とデザインのポートフォリオ。
+            <br />
+            モバイルアプリやツール、日々の開発ログを公開しています。
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        </header>
+
+        <section className="mb-20">
+          <h2 className="text-2xl font-semibold mb-8 border-b border-zinc-200 dark:border-zinc-800 pb-2">
+            Apps & Projects
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Project Card: Color Palette Designer */}
+            <div className="group relative border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
+              <h3 className="text-lg font-bold mb-2">Color Palette Designer</h3>
+              <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-4">
+                直感的な操作で美しい配色を作成・分析できるデザイナー向けツール。
+              </p>
+              <div className="text-blue-600 dark:text-blue-400 text-sm font-medium group-hover:underline">
+                View Details &rarr;
+              </div>
+            </div>
+
+            {/* Project Card: Kyusei Hogiban Pro */}
+            <div className="group relative border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
+              <h3 className="text-lg font-bold mb-2">九星方位盤Pro</h3>
+              <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-4">
+                日々の吉方位・凶方位をひと目で確認できる、高機能な方位盤アプリ。
+              </p>
+              <div className="text-blue-600 dark:text-blue-400 text-sm font-medium group-hover:underline">
+                View Details &rarr;
+              </div>
+            </div>
+
+            {/* Project Card: Inko Tama */}
+            <div className="group relative border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
+              <h3 className="text-lg font-bold mb-2">インコ玉</h3>
+              <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-4">
+                かわいいインコたちと戯れる癒やしのカジュアルゲーム。
+              </p>
+              <div className="text-blue-600 dark:text-blue-400 text-sm font-medium group-hover:underline">
+                View Details &rarr;
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-semibold mb-8 border-b border-zinc-200 dark:border-zinc-800 pb-2">
+            Blog
+          </h2>
+          <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+            開発の裏話やアップデート情報、技術的なメモなど。
+          </p>
+          <Link
+            href="/blog"
+            className="inline-flex items-center justify-center rounded-full bg-zinc-900 px-6 py-3 text-sm font-medium text-white shadow-sm hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 transition-colors"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            ブログを読む
+          </Link>
+        </section>
       </main>
     </div>
   );

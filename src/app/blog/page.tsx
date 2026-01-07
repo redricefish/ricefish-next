@@ -38,6 +38,26 @@ export default function BlogIndex() {
                             </div>
                         </Link>
                     </article>
+
+                    {/* Hogiban Pro Entry */}
+                    <article className="group">
+                        <Link href="/blog/hogiban-pro" className="block">
+                            <div className="flex flex-col md:flex-row md:items-baseline md:justify-between mb-2">
+                                <h2 className="text-2xl font-semibold group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                    九星方位盤Pro
+                                </h2>
+                                <span className="text-sm text-zinc-500 shrink-0 mt-1 md:mt-0">
+                                    2019-10-15
+                                </span>
+                            </div>
+                            <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                九星気学を元に日々の方位盤を表示するiPad専用アプリの紹介と機能解説。
+                            </p>
+                            <div className="mt-4 text-sm font-medium text-blue-600 dark:text-blue-400 group-hover:underline">
+                                Read more &rarr;
+                            </div>
+                        </Link>
+                    </article>
                 </div>
             </div>
         </div>

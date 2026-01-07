@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { projects } from "@/data/projects";
 
 export default function Home() {
   return (
@@ -20,38 +21,37 @@ export default function Home() {
             Apps & Projects
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Project Card: Color Palette Designer */}
-            <div className="group relative border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
-              <h3 className="text-lg font-bold mb-2">Color Palette Designer</h3>
-              <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-4">
-                直感的な操作で美しい配色を作成・分析できるデザイナー向けツール。
-              </p>
-              <div className="text-blue-600 dark:text-blue-400 text-sm font-medium group-hover:underline">
-                View Details &rarr;
+            {projects.map((project) => (
+              <div
+                key={project.title}
+                className="group relative border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
+              >
+                <div className="aspect-video w-full overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800 mb-4 border border-zinc-100 dark:border-zinc-800">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    onError={(e) => {
+                      // 画像がない場合のフォールバック（簡易的）
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
+                </div>
+                <h3 className="text-lg font-bold mb-2">{project.title}</h3>
+                <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-4">
+                  {project.description}
+                </p>
+                <a
+                  href={project.link}
+                  className="text-blue-600 dark:text-blue-400 text-sm font-medium group-hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Details &rarr;
+                </a>
               </div>
-            </div>
-
-            {/* Project Card: Kyusei Hogiban Pro */}
-            <div className="group relative border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
-              <h3 className="text-lg font-bold mb-2">九星方位盤Pro</h3>
-              <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-4">
-                日々の吉方位・凶方位をひと目で確認できる、高機能な方位盤アプリ。
-              </p>
-              <div className="text-blue-600 dark:text-blue-400 text-sm font-medium group-hover:underline">
-                View Details &rarr;
-              </div>
-            </div>
-
-            {/* Project Card: Inko Tama */}
-            <div className="group relative border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
-              <h3 className="text-lg font-bold mb-2">インコ玉</h3>
-              <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-4">
-                かわいいインコたちと戯れる癒やしのカジュアルゲーム。
-              </p>
-              <div className="text-blue-600 dark:text-blue-400 text-sm font-medium group-hover:underline">
-                View Details &rarr;
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 

@@ -32,10 +32,6 @@ export default function Home() {
                     src={project.image}
                     alt={project.title}
                     className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                    onError={(e) => {
-                      // 画像がない場合のフォールバック（簡易的）
-                      e.currentTarget.style.display = 'none';
-                    }}
                   />
                 </div>
                 <h3 className="text-lg font-bold mb-2">{project.title}</h3>
